@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS 12 Tenses Master Test — Computer-Delivered Format</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Subtle rainbow gradient accents & custom scrollbars */
+    .rainbow-bar {
+      background: linear-gradient(90deg, #ff595e, #ff924c, #ffca3a, #8ac926, #1982c4, #6a4c93);
+    }
+    .rainbow-border-top {
+      position: relative;
+    }
+    .rainbow-border-top::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #ff595e, #ff924c, #ffca3a, #8ac926, #1982c4, #6a4c93);
+      border-top-left-radius: inherit;
+      border-top-right-radius: inherit;
+    }
+    .rainbow-text {
+      background: linear-gradient(90deg, #e11d48, #d97706, #059669, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .rainbow-pill {
+      background: linear-gradient(135deg, rgba(255,89,94,0.12), rgba(255,202,58,0.12), rgba(25,130,196,0.12), rgba(106,76,147,0.12));
+    }
+    /* Smooth custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Audio wave animation */
+    @keyframes soundWave {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      animation: soundWave 0.9s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.6s; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Rainbow Accent Line -->
+  <div class="rainbow-bar h-1.5 w-full sticky top-0 z-50"></div>
+
+  <!-- Global Notification Toast (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- Confirmation Modal (Replaces confirm()) -->
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-200 rainbow-border-top">
+      <h3 id="confirm-title" class="text-lg font-bold text-slate-900 mb-2">Xác nhận nộp bài?</h3>
+      <p id="confirm-desc" class="text-sm text-slate-600 mb-6 leading-relaxed">Bạn vẫn còn một số câu chưa hoàn thành. Bạn có chắc chắn muốn kết thúc bài thi và chấm điểm ngay bây giờ không?</p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Tiếp tục làm bài</button>
+        <button id="confirm-ok-btn" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 shadow-sm transition">Nộp bài & Xem Band</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. START SCREEN ==================== -->
+  <div id="screen-start" class="flex-1 flex flex-col justify-between max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center font-extrabold text-lg shadow-sm relative overflow-hidden">
+          <span>12T</span>
+          <span class="rainbow-bar h-1 w-full absolute bottom-0 left-0"></span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md rainbow-pill text-indigo-700 border border-indigo-200/60">IELTS on Computer</span>
+            <span class="text-xs font-medium text-slate-400">v2.5 Academic</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">IELTS 12 English Tenses Assessment</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-medium text-slate-500 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>Chuẩn hóa Band 4.0 — 9.0 • Nghe • Nói & Nhớ bài • Đọc • Viết</span>
+      </div>
+    </header>
+
+    <!-- Quick Hub Switcher Banner (New Modules Access) -->
+    <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <button type="button" id="hub-btn-tenses" class="p-3.5 rounded-2xl bg-slate-900 text-white text-left shadow-xs flex items-center justify-between border-2 border-slate-900 cursor-pointer">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Module 1 (Đang chọn)</div>
+          <div class="font-bold text-sm mt-0.5">Kiểm Tra 12 Thì Chuẩn IELTS</div>
+        </div>
+        <span class="text-xs font-bold px-2 py-1 rounded-lg bg-white/15">L • G • W</span>
+      </button>
+
+      <button type="button" id="hub-btn-speaking" class="p-3.5 rounded-2xl bg-white hover:bg-indigo-50/50 text-slate-800 text-left shadow-2xs flex items-center justify-between border border-slate-200 hover:border-indigo-300 transition cursor-pointer">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Module 2 • Voice AI</div>
+          <div class="font-bold text-sm mt-0.5">Kiểm Tra Giọng Nói & Nhớ Bài</div>
+        </div>
+        <span class="text-xs font-bold px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700">Mic</span>
+      </button>
+
+      <button type="button" id="hub-btn-topics" class="p-3.5 rounded-2xl bg-white hover:bg-emerald-50/50 text-slate-800 text-left shadow-2xs flex items-center justify-between border border-slate-200 hover:border-emerald-300 transition cursor-pointer">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Module 3 • ENT1128</div>
+          <div class="font-bold text-sm mt-0.5">Trả Lời Từng Câu & Ghép Bài Viết</div>
+        </div>
+        <span class="text-xs font-bold px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700">4 Topics</span>
+      </button>
+    </div>
+
+    <main class="my-6 sm:my-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column: Configuration -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-7 rainbow-border-top">
+        <h2 class="text-lg font-bold text-slate-900 mb-1">Cấu hình bài thi IELTS của bạn</h2>
+        <p class="text-sm text-slate-500 mb-6">Tùy chỉnh kỹ năng, độ khó và chế độ thời gian trước khi bắt đầu.</p>
+
+        <!-- Mode Selection -->
+        <div class="mb-6">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">1. Chọn chế độ kiểm tra</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="mode-selector">
+            <button type="button" data-mode="full" class="mode-card text-left p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 transition flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">ALL</div>
+              <div>
+                <div class="font-bold text-sm text-slate-900">Full IELTS Test (3 Phần)</div>
+                <div class="text-xs text-slate-500 mt-0.5">Listening (10) + Grammar (18) + Writing (4)</div>
+              </div>
+            </button>
+            <button type="button" data-mode="listening" class="mode-card text-left p-3.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">L</div>
+              <div>
+                <div class="font-bold text-sm text-slate-900">Chỉ IELTS Listening</div>
+                <div class="text-xs text-slate-500 mt-0.5">10 câu nghe hội thoại & điền từ</div>
+              </div>
+            </button>
+            <button type="button" data-mode="grammar" class="mode-card text-left p-3.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">G&R</div>
+              <div>
+                <div class="font-bold text-sm text-slate-900">Chỉ Grammar & Reading</div>
+                <div class="text-xs text-slate-500 mt-0.5">18 câu trắc nghiệm & chia động từ</div>
+              </div>
+            </button>
+            <button type="button" data-mode="writing" class="mode-card text-left p-3.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">W</div>
+              <div>
+                <div class="font-bold text-sm text-slate-900">Chỉ IELTS Writing</div>
+                <div class="text-xs text-slate-500 mt-0.5">4 bài viết lại câu & đoạn văn học thuật</div>
+              </div>
+            </button>
+          </div>
+          <!-- Direct shortcuts to Speaking & ENT1128 Topics -->
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" id="open-speaking-shortcut" class="p-3 rounded-xl border border-indigo-200 bg-indigo-50/40 hover:bg-indigo-100/60 text-left flex items-center justify-between transition cursor-pointer">
+              <div>
+                <div class="text-xs font-bold text-indigo-800">Mở Kiểm Tra Giọng Nói & Nhớ Bài</div>
+                <div class="text-[11px] text-indigo-600">Chấm phát âm từng từ & độ thuộc bài</div>
+              </div>
+              <span class="text-indigo-700 font-bold text-sm">→</span>
+            </button>
+            <button type="button" id="open-topics-shortcut" class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/40 hover:bg-emerald-100/60 text-left flex items-center justify-between transition cursor-pointer">
+              <div>
+                <div class="text-xs font-bold text-emerald-800">Mở Form Trả Lời 4 Topic ENT1128</div>
+                <div class="text-[11px] text-emerald-600">Trả lời từng câu & tự ghép bài viết</div>
+              </div>
+              <span class="text-emerald-700 font-bold text-sm">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Timer & Accent Settings -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">3. Đồng hồ đếm ngược</label>
+            <select id="timer-setting" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="2400">Chuẩn IELTS (40 phút)</option>
+              <option value="1800">Tăng tốc (30 phút)</option>
+              <option value="3600">Thoải mái (60 phút)</option>
+              <option value="0">Không giới hạn thời gian</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">4. Giọng đọc Listening (TTS)</label>
+            <select id="accent-setting" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="en-GB">British English (Anh - Anh)</option>
+              <option value="en-US">American English (Anh - Mỹ)</option>
+              <option value="en-AU">Australian English (Anh - Úc)</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="start-test-btn" class="w-full py-3.5 px-6 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2.5 group cursor-pointer">
+          <span>Bắt Đầu Làm Bài Thi IELTS</span>
+          <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+        </button>
+      </div>
+
+      <!-- Right Column: 12 Tenses Coverage Matrix -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-slate-900 text-base">Ma trận 12 thì tiếng Anh được kiểm tra</h3>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">100% Coverage</span>
+        </div>
+        <p class="text-xs text-slate-500 mb-4 leading-relaxed">Bài thi đánh giá toàn diện khả năng nhận diện âm thanh, phối hợp thì trong ngữ cảnh học thuật và sản sinh ngôn ngữ viết của cả 12 thì:</p>
+        
+        <div class="space-y-3 text-xs">
+          <!-- Present Group -->
+          <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/60">
+            <div class="font-bold text-emerald-800 mb-1.5 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Nhóm Thì Hiện Tại (Present Tenses)
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-slate-700 font-medium">
+              <div class="bg-white/80 px-2.5 py-1.5 rounded-lg border border-emerald-100">1. Present Simple</div>
+              <div class="bg-white/80 px-2.5 py-1.5 rounded-lg border border-emerald-100">2. Present Continuous</div>
+              <div class="bg-white/80 px-2.5 py-1.5 rounded-lg border border-emerald-100">3. Present Perfect</div>
+              <div class="bg-white/80 px-2.5 py-1.5 rounded-lg border border-emerald-100">4. Present Perfect Cont.</div>
+            </div>
+          </div>
+
+          <!-- Past Group -->
+          <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-200/60">
+            <div class="font-bold text-amber-800 mb-1.5 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span> Nhóm Thì Quá Khứ (Past Tenses)
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-slate-700 font-medium">
+              <div class="bg-white/80 px-2.5 py-1.5 rounded-lg border border-amber-100">5. Past Simple</div>
+              <div class="bg-white/80 px-2.5 py-1.5 rounded-lg border border-amber-100">6. Past Continuous</div>
+              <div class="bg-white/80 px-2.5 py-1.5 rounded-lg border border-amber-100">7. Past Perfect</div>
+              <div class="bg-white/80 px-2.5 py-1.5 rounded-lg border border-amber-100">8. Past Perfect Cont.</div>
+            </div>
+          </div>
+
+          <!-- Future Group -->
+          <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-200/60">
+            <div class="font-bold text-indigo-800 mb-1.5 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-indigo-500"></span> Nhóm Thì Tương Lai (Future Tenses)
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-slate-700 font-medium">
+              <div class="bg-white/80 px-2.5 py-1.5 rounded-lg border border-indigo-100">9. Future Simple</div>
+              <div class="bg-white/80 px-2.5 py-1.5 rounded-lg border border-indigo-100">10. Future Continuous</div>
+              <div class="bg-white/80 px-2.5 py-1.5 rounded-lg border border-indigo-100">11. Future Perfect</div>
+              <div class="bg-white/80 px-2.5 py-1.5 rounded-lg border border-indigo-100">12. Future Perfect Cont.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <span>Hỗ trợ nghe lại giới hạn như thi thật</span>
+          <button id="test-audio-btn" type="button" class="text-indigo-600 hover:text-indigo-800 font-semibold flex items-center gap-1 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+            <span>Thử âm thanh</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="text-center text-xs text-slate-400 pt-4 border-t border-slate-200/70">
+      Thiết kế theo chuẩn giao diện IELTS Computer-Delivered • Tối ưu cho cả di động và máy tính
+    </footer>
+  </div>
+
+  <!-- ==================== 2. EXAM INTERFACE SCREEN ==================== -->
+  <div id="screen-exam" class="hidden flex-1 flex-col min-h-screen">
+    <!-- Sticky Exam Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-1.5 z-40 shadow-2xs">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+        <!-- Candidate / Section Info -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="exit-exam-btn" title="Về trang chủ" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+          </button>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <span id="exam-part-badge" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Part 1: Listening</span>
+              <span id="exam-band-badge" class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Band 4.5</span>
+            </div>
+            <h2 id="exam-section-title" class="text-xs sm:text-sm font-bold text-slate-800 truncate mt-0.5">IELTS Listening & Tense Recognition</h2>
+          </div>
+        </div>
+
+        <!-- Center Timer -->
+        <div class="flex items-center gap-2 bg-slate-900 text-white px-3 sm:px-4 py-1.5 rounded-xl shadow-2xs shrink-0">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span id="exam-timer-display" class="font-mono font-bold text-sm sm:text-base tracking-wider">40:00</span>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="toggle-palette-mobile" class="lg:hidden px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-1">
+            <span>Câu hỏi</span>
+            <span id="mobile-progress-pill" class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[10px]">0/32</span>
+          </button>
+          <button id="submit-exam-btn" class="px-3.5 sm:px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+            Nộp bài
+          </button>
+        </div>
+      </div>
+
+      <!-- Part Switcher Tabs -->
+      <div class="bg-slate-50 border-t border-slate-200/80 px-3 sm:px-6 overflow-x-auto">
+        <div class="max-w-7xl mx-auto flex items-center gap-1 sm:gap-2 py-1.5" id="section-tabs">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Exam Workspace -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- Question Display Area (8 cols on desktop) -->
+      <div class="lg:col-span-8 space-y-5">
+        <!-- Question Card -->
+        <div id="question-container" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-7 rainbow-border-top transition-all">
+          <!-- Dynamic Question Content -->
+        </div>
+
+        <!-- Bottom Navigation Controls -->
+        <div class="flex items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
+          <button id="prev-q-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none flex items-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            <span>Câu trước</span>
+          </button>
+
+          <button id="flag-q-btn" class="px-3.5 py-2.5 rounded-xl border border-amber-200 bg-amber-50/50 text-amber-700 hover:bg-amber-100/70 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg>
+            <span id="flag-btn-text">Đánh dấu xem lại</span>
+          </button>
+
+          <button id="next-q-btn" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer">
+            <span>Câu tiếp</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Question Palette Sidebar (4 cols on desktop, drawer on mobile) -->
+      <aside id="palette-sidebar" class="hidden lg:block lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sticky top-32">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Question Palette</h3>
+            <p class="text-xs text-slate-500">Nhấp vào số câu để chuyển nhanh</p>
+          </div>
+          <span id="palette-stats" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">0 / 32 Đã làm</span>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 mb-4">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Đang xem</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Đã trả lời</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Đánh dấu</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Chưa làm</div>
+        </div>
+
+        <!-- Palette Grid Container -->
+        <div id="palette-grid-container" class="space-y-4 max-h-[55vh] overflow-y-auto pr-1">
+          <!-- Populated dynamically -->
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== 3. RESULTS & BAND REPORT SCREEN ==================== -->
+  <div id="screen-results" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+    <!-- Top Band Score Hero Card -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-8 rainbow-border-top">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full rainbow-pill text-indigo-700 border border-indigo-200/70 mb-2">Official Assessment Report</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Kết Quả Đánh Giá Năng Lực 12 Thì</h2>
+          <p id="report-summary-text" class="text-sm text-slate-500 mt-1 max-w-2xl">Phân tích chi tiết điểm số quy đổi theo thang IELTS Band 1.0 – 9.0 và mức độ thành thạo từng nhóm thì.</p>
+        </div>
+
+        <!-- Overall Band Badge -->
+        <div class="flex items-center gap-4 bg-slate-900 text-white px-6 py-4 rounded-2xl shadow-md self-start lg:self-auto shrink-0">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Overall Band</div>
+            <div id="overall-band-label" class="text-xs text-emerald-400 font-medium mt-0.5">Competent User</div>
+          </div>
+          <div id="overall-band-score" class="text-4xl sm:text-5xl font-extrabold tracking-tight rainbow-text bg-white px-3 py-1 rounded-xl">6.5</div>
+        </div>
+      </div>
+
+      <!-- Skill Breakdown Cards -->
+      <div id="skill-scores-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-7 pt-6 border-t border-slate-100">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3 mt-6 pt-5 border-t border-slate-100">
+        <button id="retry-mistakes-btn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-xs transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          <span>Làm lại các câu sai</span>
+        </button>
+        <button id="new-test-btn" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-xs transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+          <span>Tạo đề mới (Xáo trộn)</span>
+        </button>
+        <button id="back-home-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition cursor-pointer">
+          Đổi cấu hình thi
+        </button>
+      </div>
+    </div>
+
+    <!-- 12 Tenses Breakdown Analytics -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-7 mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Biểu đồ năng lực từng thì (12 Tenses Mastery)</h3>
+          <p class="text-xs text-slate-500">Xác định chính xác thì nào bạn đã nắm vững và thì nào cần ôn tập thêm</p>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-medium">
+          <span class="flex items-center gap-1 text-emerald-700"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Vững (≥80%)</span>
+          <span class="flex items-center gap-1 text-amber-700"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Trung bình (50-79%)</span>
+          <span class="flex items-center gap-1 text-rose-700"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Cần cải thiện (&lt;50%)</span>
+        </div>
+      </div>
+
+      <div id="tenses-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- Detailed Explanations Review -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Đáp án & Giải thích chi tiết từng câu</h3>
+          <p class="text-xs text-slate-500">Bao gồm công thức chuẩn, dấu hiệu nhận biết và phân tích bẫy ngữ pháp IELTS</p>
+        </div>
+        <div class="flex items-center gap-2" id="review-filter-btns">
+          <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer">Tất cả</button>
+          <button data-filter="wrong" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Chỉ câu sai</button>
+          <button data-filter="correct" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Câu đúng</button>
+        </div>
+      </div>
+
+      <div id="detailed-review-list" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. SPEAKING & MEMORY RETENTION CHECK SCREEN ==================== -->
+  <div id="screen-speaking" class="hidden flex-1 flex-col max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- Top Bar -->
+    <header class="bg-white rounded-2xl border border-slate-200 p-4 sm:px-6 mb-6 flex flex-wrap items-center justify-between gap-3 shadow-2xs rainbow-border-top">
+      <div class="flex items-center gap-3">
+        <button type="button" id="speaking-back-home" class="p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 transition cursor-pointer" title="Về trang chủ">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+        </button>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Speaking & Memory AI</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Kiểm Tra Giọng Nói Chuẩn & Độ Nhớ Bài</h2>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="speaking-goto-topics" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition cursor-pointer">
+          Sang Form 4 Topic ENT1128 →
+        </button>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left: Script Source & Mode Selector (5 cols) -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-5">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. Chọn chế độ kiểm tra</label>
+          <div class="grid grid-cols-2 gap-2.5" id="speaking-mode-tabs">
+            <button type="button" data-spk-mode="read" class="spk-mode-btn p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 text-left transition cursor-pointer">
+              <div class="text-xs font-bold text-indigo-800">Chế độ 1: Đọc Chuẩn</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">Hiện văn bản, chấm phát âm từng từ</div>
+            </button>
+            <button type="button" data-spk-mode="memory" class="spk-mode-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition cursor-pointer">
+              <div class="text-xs font-bold text-amber-700">Chế độ 2: Nhớ Bài</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">Ẩn đoạn văn, đọc thuộc lòng & chấm % nhớ</div>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">2. Chọn bài mẫu hoặc dán bài của bạn</label>
+          <select id="speaking-preset-select" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-3">
+            <option value="custom">-- Tự nhập / Bài viết từ ENT1128 --</option>
+            <option value="tenses_mix">12 Thì Tổng Hợp: Câu chuyện học thuật mẫu (Band 7.5)</option>
+            <option value="topic1_musician">ENT1128 Topic 1: Favorite Musician (Sơn Tùng M-TP / Charlie Puth)</option>
+            <option value="topic2_family">ENT1128 Topic 2: My Family (135 words)</option>
+            <option value="topic3_routines">ENT1128 Topic 3: Annual & Daily Routines (130 words)</option>
+            <option value="topic4_freetime">ENT1128 Topic 4: Free-Time Activities (130 words)</option>
+          </select>
+
+          <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+            <span class="font-semibold">Nội dung bài cần luyện nói / học thuộc:</span>
+            <button type="button" id="toggle-script-visibility" class="text-indigo-600 hover:text-indigo-800 font-bold cursor-pointer">Ẩn/Hiện văn bản</button>
+          </div>
+          <textarea id="speaking-target-text" rows="6" placeholder="Dán đoạn văn tiếng Anh bạn muốn kiểm tra phát âm hoặc kiểm tra trí nhớ vào đây..."
+            class="w-full rounded-xl border border-slate-200 focus:border-indigo-500 focus:outline-none p-3.5 text-sm text-slate-800 leading-relaxed"></textarea>
+        </div>
+
+        <!-- Reference Audio Controls -->
+        <div class="p-3.5 rounded-xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+          <button type="button" id="spk-listen-ref-btn" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+            <span>Nghe giọng mẫu chuẩn</span>
+          </button>
+          <div class="flex items-center gap-1.5 text-xs">
+            <button type="button" data-spk-rate="0.8" class="spk-rate-btn px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-white font-semibold cursor-pointer">0.8x</button>
+            <button type="button" data-spk-rate="1.0" class="spk-rate-btn px-2 py-1 rounded bg-slate-600 text-white font-semibold cursor-pointer">1.0x</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Voice Recorder & Pronunciation/Memory Analyzer (7 cols) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-5 rainbow-border-top">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div>
+            <h3 id="spk-panel-title" class="font-bold text-slate-900 text-base">Phòng Thu & Chấm Điểm Giọng Nói</h3>
+            <p id="spk-panel-desc" class="text-xs text-slate-500">Nhấn nút Micro và đọc rõ ràng bằng tiếng Anh để hệ thống nhận diện.</p>
+          </div>
+          <span id="spk-mic-status" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Sẵn sàng thu âm</span>
+        </div>
+
+        <!-- Target Display Box (Visible in Read Mode, Masked with Keyword Hints in Memory Mode) -->
+        <div id="spk-prompt-display" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm sm:text-base text-slate-800 leading-relaxed min-h-[100px]">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Microphone Control Buttons -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" id="spk-record-btn" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm flex items-center gap-2 transition cursor-pointer">
+            <span id="spk-rec-dot" class="w-2.5 h-2.5 rounded-full bg-white"></span>
+            <span id="spk-rec-label">Bắt đầu Nói (Thu âm)</span>
+          </button>
+
+          <button type="button" id="spk-clear-transcript-btn" class="px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Xóa thu âm lại
+          </button>
+
+          <button type="button" id="spk-evaluate-btn" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-xs transition ml-auto cursor-pointer">
+            Chấm điểm phát âm & nhớ bài
+          </button>
+        </div>
+
+        <!-- Live Recognized Speech Transcript (Also editable as fallback if browser mic is unavailable) -->
+        <div>
+          <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+            <span class="font-semibold">Văn bản giọng nói nhận diện được (Live Speech-to-Text):</span>
+            <span class="text-[11px] text-slate-400">Hỗ trợ chỉnh sửa nếu mic bị nhiễu</span>
+          </div>
+          <textarea id="spk-recognized-input" rows="4" placeholder="Giọng nói tiếng Anh của bạn sẽ tự động hiện thành chữ tại đây khi bạn nói..."
+            class="w-full rounded-xl border-2 border-indigo-200 focus:border-indigo-500 focus:outline-none p-3.5 text-sm text-slate-800 bg-indigo-50/20 leading-relaxed"></textarea>
+        </div>
+
+        <!-- Evaluation Result Card -->
+        <div id="spk-result-box" class="hidden p-5 rounded-2xl border border-slate-200 bg-slate-50 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Độ chuẩn phát âm</div>
+              <div id="spk-pronun-score" class="text-2xl font-extrabold text-indigo-600 mt-0.5">0%</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Độ nhớ ý / Từ khóa</div>
+              <div id="spk-memory-score" class="text-2xl font-extrabold text-emerald-600 mt-0.5">0%</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Đánh giá tổng thể</div>
+              <div id="spk-grade-label" class="text-sm font-extrabold text-slate-800 mt-1.5">Đạt chuẩn</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold text-slate-700 mb-2">Phân tích từng từ (Xanh = Phát âm & nhớ đúng | Đỏ = Đọc sai hoặc quên từ):</div>
+            <div id="spk-word-diff" class="p-4 rounded-xl bg-white border border-slate-200 text-sm leading-loose flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. ENT1128 DISCUSSION TOPICS FORM SCREEN ==================== -->
+  <div id="screen-topics" class="hidden flex-1 flex-col max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- Top Header -->
+    <header class="bg-white rounded-2xl border border-slate-200 p-4 sm:px-6 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-2xs rainbow-border-top">
+      <div class="flex items-center gap-3">
+        <button type="button" id="topics-back-home" class="p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 transition cursor-pointer" title="Về trang chủ">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+        </button>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">ENT1128 • Discussion Questions for Writing Level 1.1</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Form Trả Lời Từng Câu Hỏi & Ghép Bài Viết Hoàn Chỉnh</h2>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="topics-goto-speaking" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold transition cursor-pointer">
+          Sang Kiểm Tra Nói & Nhớ Bài →
+        </button>
+      </div>
+    </header>
+
+    <!-- 4 Topics Selector Tabs -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6" id="ent-topic-tabs">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Main 2-Column Workspace: Left = Question-by-Question Form, Right = Assembled Essay & Grammar Checker -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column (7 cols): Interactive Form for every question in the selected Topic -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs">
+        <div id="ent-topic-header" class="pb-4 mb-5 border-b border-slate-100">
+          <!-- Topic Title, Word Requirement, Grammar & Vocab Suggestions -->
+        </div>
+
+        <!-- Topic 1 Musician vs Band Sub-toggle (shown only for Topic 1) -->
+        <div id="topic1-branch-toggle" class="hidden mb-5 p-3 rounded-xl bg-indigo-50/60 border border-indigo-200/80 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-indigo-900">Chọn đối tượng bạn muốn viết ở Topic 1:</span>
+          <div class="flex items-center gap-2">
+            <button type="button" data-branch="musician" class="t1-branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">Ca sĩ / Nhạc sĩ (Musician)</button>
+            <button type="button" data-branch="band" class="t1-branch-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 cursor-pointer">Ban nhạc (Band)</button>
+          </div>
+        </div>
+
+        <!-- All Discussion Questions Form List -->
+        <div id="ent-questions-form-list" class="space-y-4">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" id="ent-fill-demo-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition cursor-pointer">
+            Điền gợi ý mẫu vào từng câu
+          </button>
+          <button type="button" id="ent-assemble-btn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+            Ghép thành bài viết hoàn chỉnh →
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column (5 cols): Live Assembled Essay, Word Count, Grammar Check & Send to Speaking -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs sticky top-6 space-y-5 rainbow-border-top">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">Bài Viết Hoàn Chỉnh (Compiled Essay)</h3>
+            <p class="text-xs text-slate-500">Tự động nối các câu trả lời thành đoạn văn mạch lạc</p>
+          </div>
+          <span id="ent-word-count-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">0 từ</span>
+        </div>
+
+        <!-- Essay Textarea -->
+        <div>
+          <textarea id="ent-compiled-essay" rows="9" placeholder="Nhấn 'Ghép thành bài viết hoàn chỉnh' sau khi trả lời các câu hỏi bên trái, hoặc tự chỉnh sửa trực tiếp tại đây..."
+            class="w-full rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none p-4 text-sm text-slate-800 leading-relaxed"></textarea>
+        </div>
+
+        <!-- Grammar & Requirement Check Feedback -->
+        <div id="ent-grammar-feedback" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1.5">
+          <div class="font-bold text-slate-900">Kiểm tra tiêu chí ENT1128:</div>
+          <div id="ent-check-details" class="text-slate-600 leading-relaxed">Hãy trả lời các câu hỏi bên trái và nhấn nút ghép bài để kiểm tra số từ và ngữ pháp.</div>
+        </div>
+
+        <!-- Action Buttons: Copy, Model Sample, Send to Speaking/Memory Test -->
+        <div class="space-y-2.5">
+          <button type="button" id="ent-send-to-speaking-btn" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-2 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+            <span>Chuyển bài này sang Kiểm Tra Giọng Nói & Nhớ Bài</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="ent-toggle-sample-btn" class="py-2.5 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs transition cursor-pointer">
+              Xem bài mẫu chuẩn
+            </button>
+            <button type="button" id="ent-copy-essay-btn" class="py-2.5 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs transition cursor-pointer">
+              Sao chép bài viết
+            </button>
+          </div>
+        </div>
+
+        <!-- Sample Essay Drawer -->
+        <div id="ent-sample-box" class="hidden p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-emerald-900">Bài mẫu tham khảo đạt chuẩn ENT1128:</span>
+            <button type="button" id="ent-practice-sample-spk" class="text-indigo-700 font-bold underline cursor-pointer">Luyện đọc bài mẫu này</button>
+          </div>
+          <p id="ent-sample-text" class="leading-relaxed text-slate-700 italic"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+// ... existing code ... -->
+      screens: {
+        start: document.getElementById('screen-start'),
+        exam: document.getElementById('screen-exam'),
+        results: document.getElementById('screen-results'),
+        speaking: document.getElementById('screen-speaking'),
+        topics: document.getElementById('screen-topics')
+      }
+    };
+
+    // Re-bind global screens map cleanly
+    const screens = {
+      start: document.getElementById('screen-start'),
+      exam: document.getElementById('screen-exam'),
+      results: document.getElementById('screen-results'),
+      speaking: document.getElementById('screen-speaking'),
+      topics: document.getElementById('screen-topics')
+    };
+
+    function showScreen(screenName) {
+      stopSpeech();
+      Object.values(screens).forEach(el => {
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      });
+      if (screens[screenName]) {
+        screens[screenName].classList.remove('hidden');
+        if (screenName !== 'results') {
+          screens[screenName].classList.add('flex');
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+// ... existing code ... -->
+    // Back to Configuration Button
+    document.getElementById('back-home-btn').addEventListener('click', () => {
+      showScreen('start');
+    });
+
+    // =========================================================================
+    // 9. ENT1128 DISCUSSION QUESTIONS DATA & INTERACTIVE FORM ENGINE (4 TOPICS)
+    // =========================================================================
+    const ENT1128_TOPICS = [
+      {
+        id: 'topic1',
+        shortTitle: 'Topic 1: Favorite Musician / Band',
+        fullTitle: 'TOPIC 1: YOUR FAVORITE MUSICIAN OR BAND',
+        wordTargetText: '>= 120 words',
+        minWords: 120,
+        maxWords: 250,
+        grammarFocus: 'Simple Present; Language for introducing and describing people',
+        vocabFocus: 'musician, singer, band members, nationality, pop/ballad/rock, catchy melody, meaningful lyrics, live concert, relaxed, energetic',
+        hasBranches: true,
+        questionsMusician: [
+          { id: 'm1', group: 'Basic Information', q: '1. Who is your favorite musician?', placeholder: 'e.g., My favorite musician is Son Tung M-TP (or Charlie Puth).', sample: 'My favorite musician is Charlie Puth, who is a very talented singer and songwriter.' },
+          { id: 'm2', group: 'Basic Information', q: '2. Where is he/she from?', placeholder: 'e.g., He is from New Jersey in the United States.', sample: 'He comes from New Jersey in the United States.' },
+          { id: 'm3', group: 'Basic Information', q: '3. What is his/her nationality?', placeholder: 'e.g., He is American.', sample: 'He is American.' },
+          { id: 'm4', group: 'Basic Information', q: '4. How old is he/she?', placeholder: 'e.g., He is 34 years old.', sample: 'He is currently in his early thirties.' },
+          { id: 'm5', group: 'Basic Information', q: '5. What kind of music does he/she sing?', placeholder: 'e.g., He mainly sings pop and R&B music.', sample: 'He mainly sings pop and R&B music with modern rhythms.' },
+          { id: 'm6', group: 'Feeling & Experience', q: '6. What are some of his/her famous songs?', placeholder: 'e.g., Some of his famous songs are "Attention", "We Don\'t Talk Anymore", and "See You Again".', sample: 'Some of his most famous songs include "Attention", "We Don\'t Talk Anymore", and "See You Again".' },
+          { id: 'm7', group: 'Feeling & Experience', q: '7. Which is the song that you like the most? Why?', placeholder: 'e.g., The song I like most is "See You Again" because its melody is emotional.', sample: 'Among them, "See You Again" is the song I like the most because its melody is deeply touching and meaningful.' },
+          { id: 'm8', group: 'Feeling & Experience', q: '8. When do you often listen to his/her music?', placeholder: 'e.g., I often listen to his music in the evening after finishing my homework.', sample: 'I often listen to his music in the evening after I finish my classes.' },
+          { id: 'm9', group: 'Feeling & Experience', q: '9. Where do you often listen to his/her music?', placeholder: 'e.g., I usually listen to it in my bedroom or on the bus.', sample: 'I usually listen to his songs in my bedroom with my headphones or while walking to school.' },
+          { id: 'm10', group: 'Feeling & Experience', q: '10. How do you feel when you listen to his/her music?', placeholder: 'e.g., I feel very relaxed and inspired whenever I hear his voice.', sample: 'Whenever I listen to his voice, I feel extremely relaxed, happy, and full of positive energy.' },
+          { id: 'm11', group: 'Feeling & Experience', q: '11. Do you go to his/her live concerts or music shows?', placeholder: 'e.g., I have not been to his live concert yet, so I watch his shows online.', sample: 'Although I do not go to his live concerts in person, I regularly watch his live performances online.' },
+          { id: 'm12', group: 'Feeling & Experience', q: '12. Why do you like that musician?', placeholder: 'e.g., I admire him because he is creative, hardworking, and has a warm voice.', sample: 'Overall, I really admire him because he has a warm voice and writes inspiring songs from his heart.' }
+        ],
+        questionsBand: [
+          { id: 'b1', group: 'Basic Information (Band)', q: '1. What is your favorite band? Who are the members of the band?', placeholder: 'e.g., My favorite band is Maroon 5, which includes Adam Levine and other talented members.', sample: 'My favorite band is Maroon 5, and its members include lead singer Adam Levine, James Valentine, Jesse Carmichael, Matt Flynn, and Sam Farrar.' },
+          { id: 'b2', group: 'Basic Information (Band)', q: '2. Where are they from?', placeholder: 'e.g., They are from Los Angeles, California.', sample: 'They originally come from Los Angeles, California in the United States.' },
+          { id: 'b3', group: 'Basic Information (Band)', q: '3. What are their nationalities?', placeholder: 'e.g., All of the band members are American.', sample: 'All of the members are American.' },
+          { id: 'b4', group: 'Basic Information (Band)', q: '4. How old is each member of the band?', placeholder: 'e.g., Most of the members are in their forties.', sample: 'Most of the band members are around forty-five years old.' },
+          { id: 'b5', group: 'Basic Information (Band)', q: '5. What kind of music do they play/sing?', placeholder: 'e.g., They play pop rock and funk rock music.', sample: 'They mainly play pop rock and funk rock music.' },
+          { id: 'b6', group: 'Feeling & Experience', q: '6. What are some of their famous songs?', placeholder: 'e.g., Their hit songs are "Sugar", "Memories", and "Payphone".', sample: 'Some of their most famous songs are "Sugar", "Memories", and "Girls Like You".' },
+          { id: 'b7', group: 'Feeling & Experience', q: '7. Which is the song that you like the most? Why?', placeholder: 'e.g., I love "Memories" the most because it reminds me of my good friends.', sample: 'The song that I like the most is "Memories" because its gentle rhythm reminds me of valuable moments with my friends.' },
+          { id: 'b8', group: 'Feeling & Experience', q: '8. When do you often listen to their music?', placeholder: 'e.g., I often listen to their music on weekends or when I feel stressed.', sample: 'I often listen to their music on weekends or whenever I feel tired after studying.' },
+          { id: 'b9', group: 'Feeling & Experience', q: '9. Where do you often listen to their music?', placeholder: 'e.g., I listen to their tracks at home or in coffee shops.', sample: 'I usually listen to their music at home or while sitting in a quiet coffee shop.' },
+          { id: 'b10', group: 'Feeling & Experience', q: '10. How do you feel when you listen to their music?', placeholder: 'e.g., Their music makes me feel cheerful and energetic.', sample: 'When I listen to their songs, I immediately feel cheerful, refreshed, and motivated.' },
+          { id: 'b11', group: 'Feeling & Experience', q: '11. Do you go to their live concerts or music shows?', placeholder: 'e.g., I watch their live tours on YouTube because tickets are expensive.', sample: 'I do not attend their live concerts yet, but I always watch their world tour videos on YouTube.' },
+          { id: 'b12', group: 'Feeling & Experience', q: '12. Why do you like that band?', placeholder: 'e.g., I love them because their teamwork is great and their songs are timeless.', sample: 'In short, I love this band because they have great teamwork and produce catchy, meaningful music.' }
+        ],
+        modelEssay: `My favorite musician is Charlie Puth, who is a very talented singer and songwriter. He comes from New Jersey in the United States, and he is American. He is currently in his early thirties. He mainly sings pop and R&B music with modern, catchy rhythms. Some of his most famous songs include "Attention", "We Don't Talk Anymore", and "See You Again". Among them, "See You Again" is the song I like the most because its melody is deeply touching and meaningful. I often listen to his music in the evening after I finish my classes, usually in my bedroom with my headphones. Whenever I listen to his voice, I feel extremely relaxed and full of positive energy. Although I do not go to his live concerts in person, I regularly watch his live performances online. Overall, I really admire him because he has a warm voice and writes inspiring songs from his heart.`
+      },
+      {
+        id: 'topic2',
+        shortTitle: 'Topic 2: Your Family',
+        fullTitle: 'TOPIC 2: YOUR FAMILY',
+        wordTargetText: '120 - 150 words',
+        minWords: 120,
+        maxWords: 150,
+        grammarFocus: 'a/an and plural nouns; this/that/these/those; have/has',
+        vocabFocus: 'colors, family members, tall/short, thin, well-built, black/brown hair, engineer, teacher, cooking, gardening',
+        hasBranches: false,
+        questions: [
+          { id: 'f1', group: 'Overall Information', q: '1. Where does your family live?', placeholder: 'e.g., My family lives in a cozy house in Ninh Binh province.', sample: 'My family lives in a peaceful house in Ha Nam, Ninh Binh.' },
+          { id: 'f2', group: 'Overall Information', q: '2. How many people are there in your family? Who are they?', placeholder: 'e.g., There are four people in my family: my father, my mother, my younger sister, and me.', sample: 'There are four people in my family: my father, my mother, my younger sister, and me.' },
+          { id: 'f3', group: 'About Your Father', q: '3-5. What is your father’s name, age, and occupation?', placeholder: 'e.g., My father\'s name is Hung, he is 48 years old, and he is an engineer.', sample: 'My father’s name is Hung, he is 48 years old, and he works as an engineer.' },
+          { id: 'f4', group: 'About Your Father', q: '6-7. What does your father look like & what are his hobbies?', placeholder: 'e.g., He is tall and well-built with short black hair. His hobbies are reading newspapers and planting trees.', sample: 'He is tall and well-built with short black hair, and his hobbies are gardening and playing chess.' },
+          { id: 'f5', group: 'About Your Mother', q: '8-10. What is your mother’s name, age, and occupation?', placeholder: 'e.g., My mother is Lan, she is 45 years old, and she is a high school teacher.', sample: 'My mother’s name is Lan, she is 45 years old, and she is a teacher.' },
+          { id: 'f6', group: 'About Your Mother', q: '11-12. What does your mother look like & what are her hobbies?', placeholder: 'e.g., She is medium height and slim with long dark brown hair. She loves cooking and yoga.', sample: 'She is slim with long brown hair, and she has a passion for cooking delicious meals and doing yoga.' },
+          { id: 'f7', group: 'Brother(s) / Sister(s) & Love', q: '13-19. Tell about your brother/sister (name, age, job, looks, hobbies) & who you love most?', placeholder: 'e.g., I have a younger sister named Mai. She is 15 and is a student. I love all of them, especially my mother because she always cares for us.', sample: 'I also have a younger sister named Mai, who is a 15-year-old student with short hair and loves drawing. I love my mother most because she always takes care of everyone.' },
+          { id: 'f8', group: 'Family Activities', q: '20. What do you and your family often do together every day, on weekends, and on holidays?', placeholder: 'e.g., Every day we have dinner together. On weekends we watch movies, and on holidays we travel together.', sample: 'Every day, we have dinner and talk together; on weekends, we clean the house and watch movies, and on holidays, we often travel to the beach.' }
+        ],
+        modelEssay: `My family lives in a peaceful house in Ninh Binh. There are four people in my family: my father, my mother, my younger sister, and me. My father’s name is Hung, he is 48 years old, and he works as an engineer. He is tall and well-built with short black hair, and his hobbies are gardening and playing chess. My mother’s name is Lan, she is 45 years old, and she is a teacher. She is slim with long brown hair, and she has a warm smile. I also have a younger sister named Mai, who is a 15-year-old student and loves drawing. I love my mother most because she always cares for us. Every day, we have dinner together; on weekends, we watch movies, and on holidays, we travel together.`
+      },
+      {
+        id: 'topic3',
+        shortTitle: 'Topic 3: Annual & Daily Routines',
+        fullTitle: 'TOPIC 3: YOUR ANNUAL AND DAILY ROUTINES',
+        wordTargetText: '>= 120 words',
+        minWords: 120,
+        maxWords: 250,
+        grammarFocus: 'Simple Present; Adverbs of frequency (always, usually, often, sometimes, rarely)',
+        vocabFocus: 'spring, summer, autumn, winter, seasons, wake up, brush teeth, attend classes, have lunch, review lessons',
+        hasBranches: false,
+        questions: [
+          { id: 'r1', group: 'Annual Routine', q: '1. How many seasons does your city have? What are they?', placeholder: 'e.g., My city has four distinct seasons: spring, summer, autumn, and winter.', sample: 'My city has four distinct seasons: spring, summer, autumn, and winter.' },
+          { id: 'r2', group: 'Annual Routine', q: '2. What do you often do in each season? (different activities required)', placeholder: 'e.g., In spring I visit flower festivals, in summer I go swimming, in autumn I go cycling, and in winter I drink hot tea.', sample: 'In spring, I usually visit flower markets with my family; in summer, I often go swimming; in autumn, I enjoy cycling in the cool breeze, and in winter, I stay warm and drink hot tea.' },
+          { id: 'r3', group: 'Annual Routine', q: '3. What is your favourite activity in a year?', placeholder: 'e.g., My favorite activity in a year is traveling during summer vacation.', sample: 'My favorite activity in a year is traveling to coastal cities during the summer holiday.' },
+          { id: 'r4', group: 'Daily Routine — Morning', q: '4-7. Morning: What time do you get up, what do you do, do you go to school, and when is lunch?', placeholder: 'e.g., I always get up at 6:30 AM, brush my teeth, have breakfast, go to university at 7:30, and have lunch at 11:30 AM.', sample: 'Regarding my daily routine, I always get up at 6:30 AM, have a quick breakfast, and go to university at 7:30 AM. After morning lectures, I usually have lunch at 11:45 AM.' },
+          { id: 'r5', group: 'Daily Routine — Afternoon', q: '8-10. Afternoon: What do you do in the afternoon, when do classes end, and when do you go home?', placeholder: 'e.g., In the afternoon I attend group discussions. My classes end at 4:30 PM and I go home at 5:00 PM.', sample: 'In the afternoon, I often study in the library or join English clubs until my classes end at 4:30 PM, and then I go home at 5:00 PM.' },
+          { id: 'r6', group: 'Daily Routine — Evening & Favorite Part', q: '11-13. Evening: What do you do in the evening, when do you go to bed, and which part of the day do you like most?', placeholder: 'e.g., In the evening I have dinner, do homework, and go to bed at 11:00 PM. I like the evening most because it is quiet.', sample: 'In the evening, I always have dinner with my family, review my lessons, and go to bed at 11:00 PM. I like the evening the most because it is peaceful and I can relax.' }
+        ],
+        modelEssay: `My city has four distinct seasons: spring, summer, autumn, and winter. In spring, I usually visit flower markets with my family; in summer, I often go swimming; in autumn, I enjoy cycling in the cool breeze, and in winter, I stay warm and drink hot tea. My favorite activity in a year is traveling to coastal cities during the summer holiday. Regarding my daily routine, I always get up at 6:30 AM, have a quick breakfast, and go to university at 7:30 AM. After morning lectures, I usually have lunch at 11:45 AM. In the afternoon, I often study in the library until my classes end at 4:30 PM, and then I go home at 5:00 PM. In the evening, I always have dinner with my family, review my lessons, and go to bed at 11:00 PM. I like the evening the most because it is peaceful and relaxing.`
+      },
+      {
+        id: 'topic4',
+        shortTitle: 'Topic 4: Free-Time Activities',
+        fullTitle: 'TOPIC 4: YOUR FREE-TIME ACTIVITIES',
+        wordTargetText: '>= 120 words',
+        minWords: 120,
+        maxWords: 250,
+        grammarFocus: 'Simple Present; Adverbs of frequency (always, usually, often, sometimes)',
+        vocabFocus: 'spare time, lunch break, take a nap, chat with friends, play badminton, read books, listen to podcasts, refreshed',
+        hasBranches: false,
+        questions: [
+          { id: 'ft1', group: 'Your Free-Time Activities', q: '1. Do you have much free time? Why (not)?', placeholder: 'e.g., I do not have much free time on weekdays because I have a busy study schedule.', sample: 'I do not have much free time on weekdays because I have a busy university schedule and many assignments.' },
+          { id: 'ft2', group: 'Your Free-Time Activities', q: '2. When do you often have free time?', placeholder: 'e.g., I often have free time in the late evening and on weekends.', sample: 'However, I usually have free time in the evening after 8:00 PM and on weekends.' },
+          { id: 'ft3', group: 'Your Free-Time Activities', q: '3. What do you do in your free time? (at least 3 different activities)', placeholder: 'e.g., In my free time, I often read English books, listen to music, and play badminton.', sample: 'During my spare time, I often read novels, listen to English podcasts, and play badminton with my neighbors.' },
+          { id: 'ft4', group: 'Your Lunch Break', q: '4-6. Lunch break: Do you often have lunch breaks, how long is it, and what do you do during it?', placeholder: 'e.g., I always have a one-hour lunch break at noon. After eating, I chat with friends and take a short nap.', sample: 'I always have a lunch break at noon, which lasts for about one hour. During my lunch break, I usually eat with my classmates, chat about daily topics, and take a 20-minute nap.' },
+          { id: 'ft5', group: 'Favorite Free-Time Activity', q: '7-11. Favorite activity: What is it, when & where do you do it, who with, and how do you feel?', placeholder: 'e.g., My favorite activity is playing badminton on Sunday afternoons at the local park with my best friend. I feel energetic and happy.', sample: 'My favorite free-time activity is playing badminton. I usually play it on Sunday afternoons at a park near my house with my best friend. Whenever I play badminton, I feel extremely energetic, healthy, and stress-free.' }
+        ],
+        modelEssay: `I do not have much free time on weekdays because I have a busy university schedule and many assignments. However, I usually have free time in the evening after 8:00 PM and on weekends. During my spare time, I often read novels, listen to English podcasts, and play badminton with my neighbors. In addition, I always have a lunch break at noon, which lasts for about one hour. During my lunch break, I usually eat with my classmates, chat about daily topics, and take a 20-minute nap to recharge my energy. Among all hobbies, my favorite free-time activity is playing badminton. I usually play it on Sunday afternoons at a park near my house with my best friend. Whenever I play badminton, I feel extremely energetic, healthy, and completely stress-free.`
+      }
+    ];
+
+    const topicState = {
+      currentTopicId: 'topic1',
+      topic1Branch: 'musician', // 'musician' | 'band'
+      answers: {},              // { questionId: text }
+      compiledEssays: {}        // { topicId: text }
+    };
+
+    function getActiveTopic() {
+      return ENT1128_TOPICS.find(t => t.id === topicState.currentTopicId) || ENT1128_TOPICS[0];
+    }
+
+    function getActiveTopicQuestions(topic) {
+      if (topic.id === 'topic1') {
+        return topicState.topic1Branch === 'band' ? topic.questionsBand : topic.questionsMusician;
+      }
+      return topic.questions;
+    }
+
+    function renderTopicsScreen() {
+      const topic = getActiveTopic();
+
+      // Render 4 Topic Tabs
+      const tabsEl = document.getElementById('ent-topic-tabs');
+      tabsEl.innerHTML = ENT1128_TOPICS.map(t => {
+        const isCurrent = t.id === topic.id;
+        return `
+          <button type="button" data-select-topic="${t.id}" class="p-3.5 rounded-xl border-2 text-left transition cursor-pointer ${
+            isCurrent
+              ? 'border-emerald-600 bg-emerald-50/60 shadow-2xs'
+              : 'border-slate-200 bg-white hover:border-slate-300'
+          }">
+            <div class="text-[11px] font-bold uppercase tracking-wider ${isCurrent ? 'text-emerald-700' : 'text-slate-400'}">${t.wordTargetText}</div>
+            <div class="font-bold text-xs sm:text-sm text-slate-900 mt-0.5">${t.shortTitle}</div>
+          </button>
+        `;
+      }).join('');
+
+      tabsEl.querySelectorAll('[data-select-topic]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          topicState.currentTopicId = btn.dataset.selectTopic;
+          renderTopicsScreen();
+        });
+      });
+
+      // Render Topic Header & Language Suggestions
+      document.getElementById('ent-topic-header').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${topic.fullTitle}</h3>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Yêu cầu: ${topic.wordTargetText}</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+          <div><span class="font-bold text-indigo-700">Grammar Suggestions:</span> <span class="text-slate-700">${topic.grammarFocus}</span></div>
+          <div><span class="font-bold text-emerald-700">Vocabulary Focus:</span> <span class="text-slate-700">${topic.vocabFocus}</span></div>
+        </div>
+      `;
+
+      // Topic 1 Musician vs Band Toggle
+      const branchToggle = document.getElementById('topic1-branch-toggle');
+      if (topic.id === 'topic1') {
+        branchToggle.classList.remove('hidden');
+        branchToggle.querySelectorAll('.t1-branch-btn').forEach(btn => {
+          const active = btn.dataset.branch === topicState.topic1Branch;
+          btn.className = active
+            ? 't1-branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer'
+            : 't1-branch-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 cursor-pointer';
+          btn.onclick = () => {
+            topicState.topic1Branch = btn.dataset.branch;
+            renderTopicsScreen();
+          };
+        });
+      } else {
+        branchToggle.classList.add('hidden');
+      }
+
+      // Render Questions List
+      const questions = getActiveTopicQuestions(topic);
+      const listEl = document.getElementById('ent-questions-form-list');
+      let lastGroup = '';
+
+      listEl.innerHTML = questions.map(item => {
+        let groupHeader = '';
+        if (item.group !== lastGroup) {
+          lastGroup = item.group;
+          groupHeader = `<div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50/70 px-3 py-1.5 rounded-lg border border-indigo-100 mt-2">${item.group}</div>`;
+        }
+        const savedVal = topicState.answers[item.id] || '';
+        return `
+          ${groupHeader}
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <label for="ent-q-${item.id}" class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">${item.q}</label>
+              <button type="button" data-voice-q="${item.id}" title="Nói câu trả lời bằng giọng nói" class="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 text-indigo-600 text-[11px] font-bold shrink-0 flex items-center gap-1 cursor-pointer">
+                <span>🎤 Nói</span>
+              </button>
+            </div>
+            <input type="text" id="ent-q-${item.id}" data-ent-input="${item.id}" value="${savedVal.replace(/"/g, '&quot;')}" placeholder="${item.placeholder}"
+              class="w-full rounded-lg border border-slate-300 focus:border-emerald-500 focus:outline-none bg-white px-3 py-2 text-xs sm:text-sm text-slate-800" />
+          </div>
+        `;
+      }).join('');
+
+      // Bind text input listeners
+      listEl.querySelectorAll('[data-ent-input]').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          topicState.answers[inp.dataset.entInput] = e.target.value;
+        });
+      });
+
+      // Bind per-question voice input
+      listEl.querySelectorAll('[data-voice-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qId = btn.dataset.voiceQ;
+          const targetInput = document.getElementById(`ent-q-${qId}`);
+          startQuickVoiceDictation((transcript) => {
+            const formatted = transcript.charAt(0).toUpperCase() + transcript.slice(1) + (/[.!?]$/.test(transcript) ? '' : '.');
+            targetInput.value = formatted;
+            topicState.answers[qId] = formatted;
+            showToast('Đã điền câu trả lời từ giọng nói!', 'success');
+          });
+        });
+      });
+
+      // Update Right Panel (Compiled Essay & Sample)
+      const essayBox = document.getElementById('ent-compiled-essay');
+      essayBox.value = topicState.compiledEssays[topic.id] || '';
+      document.getElementById('ent-sample-text').textContent = topic.modelEssay;
+      document.getElementById('ent-sample-box').classList.add('hidden');
+      updateCompiledEssayMetrics();
+    }
+
+    function updateCompiledEssayMetrics() {
+      const topic = getActiveTopic();
+      const text = document.getElementById('ent-compiled-essay').value.trim();
+      topicState.compiledEssays[topic.id] = text;
+
+      const words = text ? text.split(/\s+/).length : 0;
+      const badge = document.getElementById('ent-word-count-badge');
+      badge.textContent = `${words} từ (${topic.wordTargetText})`;
+
+      const meetsMin = words >= topic.minWords;
+      const withinMax = words <= topic.maxWords;
+
+      if (meetsMin && withinMax) {
+        badge.className = 'text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300';
+      } else if (words > topic.maxWords) {
+        badge.className = 'text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 border border-rose-300';
+      } else {
+        badge.className = 'text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200';
+      }
+
+      // Check grammar indicators
+      const lower = text.toLowerCase();
+      const checks = [];
+      checks.push(meetsMin
+        ? `✅ Đạt số lượng từ tối thiểu (${words}/${topic.minWords} từ).`
+        : `⚠️ Cần viết thêm ${topic.minWords - words} từ nữa để đạt chuẩn ${topic.wordTargetText}.`);
+
+      if (topic.id === 'topic2') {
+        const hasHaveHas = /\b(have|has)\b/.test(lower);
+        checks.push(hasHaveHas
+          ? '✅ Có sử dụng cấu trúc sở hữu (have/has).'
+          : '💡 Gợi ý: Thêm cấu trúc "have/has" (ví dụ: I have a younger sister, She has long hair).');
+      } else if (topic.id === 'topic3' || topic.id === 'topic4') {
+        const hasFreq = /\b(always|usually|often|sometimes|rarely|never|every day)\b/.test(lower);
+        checks.push(hasFreq
+          ? '✅ Có sử dụng trạng từ tần suất (always/usually/often...) kết hợp Simple Present.'
+          : '💡 Gợi ý: Thêm trạng từ tần suất (always, usually, often, sometimes) theo đúng yêu cầu đề.');
+      } else {
+        const hasSimplePresent = /\b(is|are|sings|plays|comes|listen|like|feel)\b/.test(lower);
+        checks.push(hasSimplePresent
+          ? '✅ Sử dụng tốt thì Hiện tại đơn (Simple Present) để mô tả.'
+          : '💡 Gợi ý: Dùng thì Hiện tại đơn để giới thiệu thông tin và cảm xúc.');
+      }
+
+      document.getElementById('ent-check-details').innerHTML = checks.join('<br>');
+    }
+
+    document.getElementById('ent-compiled-essay').addEventListener('input', updateCompiledEssayMetrics);
+
+    // Fill demo sample answers into individual question inputs
+    document.getElementById('ent-fill-demo-btn').addEventListener('click', () => {
+      const topic = getActiveTopic();
+      const questions = getActiveTopicQuestions(topic);
+      questions.forEach(item => {
+        topicState.answers[item.id] = item.sample;
+      });
+      renderTopicsScreen();
+      showToast('Đã điền gợi ý mẫu vào tất cả các câu hỏi!', 'info');
+    });
+
+    // Assemble individual answers into a coherent paragraph
+    document.getElementById('ent-assemble-btn').addEventListener('click', () => {
+      const topic = getActiveTopic();
+      const questions = getActiveTopicQuestions(topic);
+      const sentences = questions
+        .map(q => (topicState.answers[q.id] || '').trim())
+        .filter(s => s.length > 0)
+        .map(s => {
+          const cap = s.charAt(0).toUpperCase() + s.slice(1);
+          return /[.!?]$/.test(cap) ? cap : cap + '.';
+        });
+
+      if (sentences.length === 0) {
+        showToast('Bạn chưa nhập câu trả lời nào ở cột bên trái!', 'warning');
+        return;
+      }
+
+      const assembled = sentences.join(' ');
+      document.getElementById('ent-compiled-essay').value = assembled;
+      updateCompiledEssayMetrics();
+      showToast('Đã ghép các câu trả lời thành đoạn văn hoàn chỉnh!', 'success');
+    });
+
+    document.getElementById('ent-toggle-sample-btn').addEventListener('click', () => {
+      document.getElementById('ent-sample-box').classList.toggle('hidden');
+    });
+
+    document.getElementById('ent-copy-essay-btn').addEventListener('click', () => {
+      const textarea = document.getElementById('ent-compiled-essay');
+      if (!textarea.value.trim()) {
+        showToast('Chưa có nội dung bài viết để sao chép.', 'warning');
+        return;
+      }
+      textarea.select();
+      document.execCommand('copy');
+      showToast('Đã sao chép bài viết vào bộ nhớ tạm!', 'success');
+    });
+
+    // Send Compiled Essay or Sample Essay directly to Speaking & Memory Check
+    document.getElementById('ent-send-to-speaking-btn').addEventListener('click', () => {
+      const essay = document.getElementById('ent-compiled-essay').value.trim();
+      const topic = getActiveTopic();
+      const textToPractice = essay || topic.modelEssay;
+      openSpeakingWithText(textToPractice, !essay ? 'Đang dùng bài mẫu do bạn chưa ghép bài viết.' : 'Đã chuyển bài viết của bạn sang phòng kiểm tra Nói & Nhớ bài!');
+    });
+
+    document.getElementById('ent-practice-sample-spk').addEventListener('click', () => {
+      const topic = getActiveTopic();
+      openSpeakingWithText(topic.modelEssay, 'Đã chuyển bài mẫu sang phòng kiểm tra Nói & Nhớ bài!');
+    });
+
+    // =========================================================================
+    // 10. SPEAKING PRONUNCIATION & MEMORY RETENTION CHECK ENGINE
+    // =========================================================================
+    const SPEAKING_PRESETS = {
+      tenses_mix: "Over the past decade, digital technology has been transforming how students learn languages. In the past, learners relied mainly on printed textbooks, whereas today they are practicing pronunciation with interactive tools. By next year, millions of candidates will have achieved their target IELTS band score.",
+      topic1_musician: ENT1128_TOPICS[0].modelEssay,
+      topic2_family: ENT1128_TOPICS[1].modelEssay,
+      topic3_routines: ENT1128_TOPICS[2].modelEssay,
+      topic4_freetime: ENT1128_TOPICS[3].modelEssay
+    };
+
+    const speakingState = {
+      mode: 'read', // 'read' | 'memory'
+      scriptVisible: true,
+      rate: 1.0,
+      isRecording: false,
+      recognition: null
+    };
+
+    function openSpeakingWithText(text, toastMsg = null) {
+      document.getElementById('speaking-preset-select').value = 'custom';
+      document.getElementById('speaking-target-text').value = text;
+      document.getElementById('spk-recognized-input').value = '';
+      document.getElementById('spk-result-box').classList.add('hidden');
+      showScreen('speaking');
+      updateSpeakingPromptDisplay();
+      if (toastMsg) showToast(toastMsg, 'success');
+    }
+
+    function generateMemoryMask(text) {
+      if (!text.trim()) return '<span class="text-slate-400 italic">Chưa có nội dung bài học. Hãy chọn bài mẫu hoặc nhập đoạn văn ở cột bên trái.</span>';
+      const sentences = text.split(/(?<=[.!?])\s+/);
+      return sentences.map((sent, idx) => {
+        const words = sent.split(/\s+/);
+        const hintWords = words.slice(0, Math.min(3, words.length)).join(' ');
+        return `<div class="mb-2"><span class="font-bold text-indigo-700">Câu ${idx + 1}:</span> <span class="font-semibold text-slate-800">${hintWords}</span> <span class="text-slate-400 tracking-widest">•••••••••••• (${words.length} từ)</span></div>`;
+      }).join('');
+    }
+
+    function updateSpeakingPromptDisplay() {
+      const rawText = document.getElementById('speaking-target-text').value.trim();
+      const displayBox = document.getElementById('spk-prompt-display');
+
+      if (speakingState.mode === 'memory') {
+        document.getElementById('spk-panel-title').textContent = 'Kiểm Tra Độ Nhớ Bài (Memory Recall Test)';
+        document.getElementById('spk-panel-desc').textContent = 'Văn bản gốc đã được ẩn! Hãy nhìn gợi ý đầu câu và đọc thuộc lòng vào Micro.';
+        displayBox.innerHTML = generateMemoryMask(rawText);
+      } else {
+        document.getElementById('spk-panel-title').textContent = 'Kiểm Tra Giọng Nói Chuẩn (Pronunciation Check)';
+        document.getElementById('spk-panel-desc').textContent = 'Đọc to và rõ ràng đoạn văn dưới đây để hệ thống kiểm tra độ chuẩn từng từ.';
+        if (!speakingState.scriptVisible) {
+          displayBox.innerHTML = '<span class="text-slate-400 italic">Văn bản đang tạm ẩn. Nhấn "Ẩn/Hiện văn bản" để xem lại.</span>';
+        } else {
+          displayBox.textContent = rawText || 'Hãy chọn một bài mẫu ở cột bên trái hoặc dán đoạn văn của bạn vào ô nhập liệu.';
+        }
+      }
+    }
+
+    // Mode switchers in Speaking Screen
+    document.querySelectorAll('.spk-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        speakingState.mode = btn.dataset.spkMode;
+        document.querySelectorAll('.spk-mode-btn').forEach(b => {
+          b.classList.remove('border-2', 'border-indigo-600', 'bg-indigo-50/50');
+          b.classList.add('border', 'border-slate-200', 'bg-white');
+        });
+        btn.classList.remove('border', 'border-slate-200', 'bg-white');
+        btn.classList.add('border-2', 'border-indigo-600', 'bg-indigo-50/50');
+        updateSpeakingPromptDisplay();
+      });
+    });
+
+    document.getElementById('speaking-preset-select').addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (SPEAKING_PRESETS[val]) {
+        document.getElementById('speaking-target-text').value = SPEAKING_PRESETS[val];
+        document.getElementById('spk-recognized-input').value = '';
+        document.getElementById('spk-result-box').classList.add('hidden');
+        updateSpeakingPromptDisplay();
+      }
+    });
+
+    document.getElementById('speaking-target-text').addEventListener('input', updateSpeakingPromptDisplay);
+
+    document.getElementById('toggle-script-visibility').addEventListener('click', () => {
+      speakingState.scriptVisible = !speakingState.scriptVisible;
+      updateSpeakingPromptDisplay();
+    });
+
+    document.getElementById('spk-listen-ref-btn').addEventListener('click', () => {
+      const text = document.getElementById('speaking-target-text').value.trim();
+      if (!text) {
+        showToast('Chưa có văn bản tiếng Anh để đọc mẫu.', 'warning');
+        return;
+      }
+      speakText(text, speakingState.rate);
+      showToast('Đang đọc giọng mẫu chuẩn...', 'info');
+    });
+
+    document.querySelectorAll('.spk-rate-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        speakingState.rate = parseFloat(btn.dataset.spkRate);
+        document.querySelectorAll('.spk-rate-btn').forEach(b => {
+          b.classList.remove('bg-slate-600', 'text-white');
+          b.classList.add('bg-slate-800', 'text-slate-300');
+        });
+        btn.classList.add('bg-slate-600', 'text-white');
+        btn.classList.remove('bg-slate-800', 'text-slate-300');
+      });
+    });
+
+    // SpeechRecognition Helper (Used in both Speaking Room & Topic Question Dictation)
+    function startQuickVoiceDictation(onFinalResult) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('Trình duyệt chưa hỗ trợ nhận diện giọng nói trực tiếp (hãy dùng Chrome/Edge hoặc nhập tay).', 'warning');
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = state.config.accent || 'en-US';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      showToast('Đang nghe giọng nói của bạn... Hãy nói tiếng Anh!', 'info');
+      rec.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        if (onFinalResult) onFinalResult(transcript);
+      };
+      rec.onerror = () => {
+        showToast('Không thu được âm thanh. Vui lòng kiểm tra quyền Micro.', 'error');
+      };
+      rec.start();
+    }
+
+    // Continuous / Multi-sentence Recorder for Speaking & Memory Check
+    document.getElementById('spk-record-btn').addEventListener('click', () => {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('Trình duyệt không hỗ trợ SpeechRecognition. Bạn có thể gõ hoặc dán câu trả lời vào ô bên dưới để chấm điểm!', 'warning');
+        return;
+      }
+
+      if (speakingState.isRecording && speakingState.recognition) {
+        speakingState.recognition.stop();
+        return;
+      }
+
+      stopSpeech();
+      const rec = new SpeechRec();
+      rec.lang = state.config.accent || 'en-US';
+      rec.continuous = true;
+      rec.interimResults = true;
+
+      const outputArea = document.getElementById('spk-recognized-input');
+      const existingBase = outputArea.value.trim() ? outputArea.value.trim() + ' ' : '';
+      let finalSegment = '';
+
+      rec.onstart = () => {
+        speakingState.isRecording = true;
+        speakingState.recognition = rec;
+        document.getElementById('spk-rec-label').textContent = 'Đang thu âm... (Nhấn để dừng)';
+        document.getElementById('spk-rec-dot').classList.add('animate-ping');
+        document.getElementById('spk-mic-status').textContent = 'Đang nghe Micro...';
+        document.getElementById('spk-mic-status').className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700';
+      };
+
+      rec.onresult = (event) => {
+        let interim = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalSegment += piece + ' ';
+          } else {
+            interim += piece;
+          }
+        }
+        outputArea.value = (existingBase + finalSegment + interim).trim();
+      };
+
+      rec.onerror = (e) => {
+        showToast('Lỗi Micro (' + e.error + '). Hãy cấp quyền Micro cho trình duyệt.', 'error');
+      };
+
+      rec.onend = () => {
+        speakingState.isRecording = false;
+        document.getElementById('spk-rec-label').textContent = 'Bắt đầu Nói (Thu âm)';
+        document.getElementById('spk-rec-dot').classList.remove('animate-ping');
+        document.getElementById('spk-mic-status').textContent = 'Đã dừng thu âm';
+        document.getElementById('spk-mic-status').className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
+      };
+
+      rec.start();
+    });
+
+    document.getElementById('spk-clear-transcript-btn').addEventListener('click', () => {
+      if (speakingState.isRecording && speakingState.recognition) {
+        speakingState.recognition.stop();
+      }
+      document.getElementById('spk-recognized-input').value = '';
+      document.getElementById('spk-result-box').classList.add('hidden');
+    });
+
+    // Evaluate Pronunciation & Memory Retention
+    document.getElementById('spk-evaluate-btn').addEventListener('click', () => {
+      if (speakingState.isRecording && speakingState.recognition) {
+        speakingState.recognition.stop();
+      }
+
+      const targetRaw = document.getElementById('speaking-target-text').value.trim();
+      const spokenRaw = document.getElementById('spk-recognized-input').value.trim();
+
+      if (!targetRaw) {
+        showToast('Vui lòng nhập hoặc chọn bài mẫu gốc trước khi chấm điểm.', 'warning');
+        return;
+      }
+      if (!spokenRaw) {
+        showToast('Chưa có dữ liệu giọng nói. Hãy nhấn Micro để đọc bài trước!', 'warning');
+        return;
+      }
+
+      const targetWordsClean = normalizeText(targetRaw).split(' ').filter(Boolean);
+      const spokenWordsClean = normalizeText(spokenRaw).split(' ').filter(Boolean);
+      const spokenSet = new Set(spokenWordsClean);
+
+      // Word-by-word comparison
+      const originalDisplayWords = targetRaw.split(/\s+/);
+      let matchedCount = 0;
+
+      const diffHtml = originalDisplayWords.map(origWord => {
+        const clean = normalizeText(origWord);
+        const isMatched = clean && spokenSet.has(clean);
+        if (isMatched) matchedCount++;
+        return `<span class="px-2 py-0.5 rounded-md font-medium ${
+          isMatched
+            ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+            : 'bg-rose-100 text-rose-800 border border-rose-200 line-through decoration-rose-400'
+        }">${origWord}</span>`;
+      }).join('');
+
+      const accuracyPct = targetWordsClean.length > 0
+        ? Math.min(100, Math.round((matchedCount / targetWordsClean.length) * 100))
+        : 0;
+
+      // Content keywords (words >= 4 chars) for Memory Retention score
+      const keyWords = targetWordsClean.filter(w => w.length >= 4);
+      const matchedKeys = keyWords.filter(w => spokenSet.has(w)).length;
+      const memoryPct = keyWords.length > 0
+        ? Math.min(100, Math.round((matchedKeys / keyWords.length) * 100))
+        : accuracyPct;
+
+      document.getElementById('spk-pronun-score').textContent = `${accuracyPct}%`;
+      document.getElementById('spk-memory-score').textContent = `${memoryPct}%`;
+
+      let gradeText = 'Cần luyện thêm';
+      if (accuracyPct >= 85 && memoryPct >= 85) gradeText = 'Xuất sắc (Thuộc bài & Chuẩn âm)';
+      else if (accuracyPct >= 65) gradeText = 'Khá tốt (Đạt yêu cầu)';
+      else if (accuracyPct >= 45) gradeText = 'Trung bình (Còn sót ý/sai âm)';
+
+      document.getElementById('spk-grade-label').textContent = gradeText;
+      document.getElementById('spk-word-diff').innerHTML = diffHtml;
+      document.getElementById('spk-result-box').classList.remove('hidden');
+      showToast('Đã hoàn tất phân tích phát âm và độ nhớ bài!', 'success');
+    });
+
+    // =========================================================================
+    // 11. NAVIGATION WIRING BETWEEN ALL MODULES
+    // =========================================================================
+    function goToSpeakingDefault() {
+      if (!document.getElementById('speaking-target-text').value.trim()) {
+        document.getElementById('speaking-preset-select').value = 'tenses_mix';
+        document.getElementById('speaking-target-text').value = SPEAKING_PRESETS.tenses_mix;
+      }
+      showScreen('speaking');
+      updateSpeakingPromptDisplay();
+    }
+
+    function goToTopicsDefault() {
+      showScreen('topics');
+      renderTopicsScreen();
+    }
+
+    document.getElementById('hub-btn-speaking').addEventListener('click', goToSpeakingDefault);
+    document.getElementById('open-speaking-shortcut').addEventListener('click', goToSpeakingDefault);
+    document.getElementById('hub-btn-topics').addEventListener('click', goToTopicsDefault);
+    document.getElementById('open-topics-shortcut').addEventListener('click', goToTopicsDefault);
+
+    document.getElementById('speaking-back-home').addEventListener('click', () => showScreen('start'));
+    document.getElementById('speaking-goto-topics').addEventListener('click', goToTopicsDefault);
+
+    document.getElementById('topics-back-home').addEventListener('click', () => showScreen('start'));
+    document.getElementById('topics-goto-speaking').addEventListener('click', goToSpeakingDefault);
+  </script>
+</body>
+</html>
